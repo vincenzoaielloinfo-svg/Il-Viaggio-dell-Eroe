@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Archetype": {
+      "title": "Archetype",
+      "description": "Un archetipo mitologico con le sue caratteristiche e approfondimenti.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Identificativo unico dell'archetipo" },
+        "name": { "type": "string", "description": "Nome dell'archetipo" },
+        "motto": { "type": "string" },
+        "img": { "type": "string" },
+        "desire": { "type": "string" },
+        "strategy": { "type": "string" },
+        "gift": { "type": "string" },
+        "shadow": { "type": "string" },
+        "fear": { "type": "string" },
+        "ordinaryResponse": { "type": "string" },
+        "straordinariaResponse": { "type": "string" },
+        "deepDive": { "type": "string" },
+        "deepDiveImages": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "name"]
+    },
+    "JourneyStage": {
+      "title": "Journey Stage",
+      "description": "Una delle 12 tappe del Viaggio dell'Eroe.",
+      "type": "object",
+      "properties": {
+        "step": { "type": "number" },
+        "title": { "type": "string" },
+        "narrative": { "type": "string" },
+        "psychologicalTitle": { "type": "string" },
+        "psychological": { "type": "string" },
+        "img": { "type": "string" }
+      },
+      "required": ["step", "title"]
+    }
+  },
+  "firestore": {
+    "archetypes/{archetypeId}": {
+      "schema": "Archetype",
+      "description": "Collezione degli archetipi"
+    },
+    "journey/{stepId}": {
+      "schema": "JourneyStage",
+      "description": "Collezione delle tappe del viaggio"
+    }
+  }
+}

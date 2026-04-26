@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(email) {
+      return isSignedIn() && request.auth.token.email == email && request.auth.token.email_verified == true;
+    }
+
+    // Admin check - specifically for the current user
+    function isAdmin() {
+      return isOwner('vincenzoaiello.info@gmail.com');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Archetypes Security ---
+    match /archetypes/{archetypeId} {
+      function isValidArchetype(data) {
+        return data.id is string && data.name is string &&
+               data.id.size() < 100 && data.name.size() < 200;
+      }
+
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin() && isValidId(archetypeId) && isValidArchetype(request.resource.data);
+    }
+
+    // --- Journey Security ---
+    match /journey/{stepId} {
+      function isValidStage(data) {
+        return data.step is number && data.title is string &&
+               data.title.size() < 200;
+      }
+
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin() && isValidId(stepId) && isValidStage(request.resource.data);
+    }
+  }
+}

@@ -1,11 +1,17 @@
-<div align="center">
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+# Viaggio Unico 1.3
 
-  <h1>Built with AI Studio</h2>
+Questo progetto è una mappa interattiva degli archetipi e del viaggio dell'eroe.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Come pubblicarlo su GitHub Pages
+1. Carica questi file su un repository GitHub chiamato `viaggio-unico`.
+2. Vai in **Settings** > **Pages**.
+3. Sotto **Build and deployment** > **Source**, seleziona **GitHub Actions**.
+4. Il sito verrà compilato e pubblicato automaticamente entro pochi minuti.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Sviluppo Locale
+Se hai Node.js installato:
+```bash
+npm install
+npm run dev
+```
